@@ -6,6 +6,21 @@ Painel independente para Windows que reúne organização de conversas, limpeza 
 
 Este repositório disponibiliza as versões do aplicativo para download. Os fontes completos do projeto não são publicados aqui.
 
+## ⚡ Novo: Clear 0.19, reescrito em Rust
+
+A versão **0.19** troca o Electron por uma casca nativa em **Rust (Tauri 2)**. As funções são as mesmas, e o painel ficou muito mais rápido para abrir, principalmente em PCs mais fracos.
+
+| | 0.18.4 (Electron) | **0.19 (Rust)** |
+|---|---:|---:|
+| Painel com os dados na tela | ~4,5 s | **0,39–0,44 s** |
+| Janela do motor piscando ao abrir | 0,5–1 s visível | **nunca aparece** |
+| Download | 172 MB | **80 MB, um só `.exe`** |
+| Espaço em disco depois de abrir | 599 MB | **323 MB** |
+| Analisar pacote de dados (~1 milhão de registros) | 23,2 s | **1,95 s** (11,9×) |
+| Casca do app (memória) | 361 MB | **30 MB** |
+
+Detalhes, testes e tudo o que mudou estão nas [notas da 0.19.0](https://github.com/Kevinzada/Clear/releases/tag/v0.19.0).
+
 ## 📸 Conheça a interface
 
 Capturas reais do painel, com a identificação pessoal ocultada. Clique nas imagens para ampliar.
@@ -42,7 +57,7 @@ Capturas reais do painel, com a identificação pessoal ocultada. Clique nas ima
 
 1. 📦 Abra a seção **Releases** deste repositório.
 2. Escolha a versão desejada. Versões identificadas como **Pre-release** estão em fase de testes.
-3. 📥 Em **Assets**, baixe **Clear-0.18.4-Windows-x64.exe** para esta versão. Nas versões seguintes, escolha o executável com o número correspondente.
+3. 📥 Em **Assets**, baixe **Clear-0.19.0-Windows-x64.exe** (versão atual). Nas versões seguintes, escolha o executável com o número correspondente.
 4. ▶️ Abra o arquivo baixado.
 
 Os arquivos automáticos chamados **Source code (zip)** e **Source code (tar.gz)** contêm os arquivos deste repositório, não o aplicativo. Para usar o Clear, baixe o executável anexado à Release.
@@ -50,12 +65,13 @@ Os arquivos automáticos chamados **Source code (zip)** e **Source code (tar.gz)
 ## 💻 Requisitos:
 
 - Windows 10 ou 11 de 64 bits.
+- Microsoft Edge WebView2 Runtime (a partir da 0.19). Já vem no Windows 11 e na maioria dos Windows 10 atualizados.
 - Conexão com a internet para os recursos que acessam o Discord.
 - Navegador para concluir a autorização quando esse modo de conexão for escolhido.
 - Permissão de escrita nas pastas temporárias e de dados do usuário.
 - Discord desktop para os recursos de integração com o cliente local, como Rich Presence.
 
-**O Clear é portátil.** Não precisa instalar Python, Node.js, Qt ou Electron separadamente. Esses componentes acompanham o executável. Não há um assistente de instalação nesta versão.
+**O Clear é portátil.** É um único executável: não precisa instalar Python, Node.js ou Qt separadamente. Esses componentes vão dentro do `.exe` e são preparados uma vez em `%LOCALAPPDATA%\Clear\runtime`. Não há um assistente de instalação.
 
 ## 🚀 Primeiro uso:
 
@@ -91,7 +107,7 @@ Quando a Release incluir **verificar-download.txt**, você pode conferir o arqui
 
 ```powershell
 # PowerShell · verificar-download · Clear para Windows · Windows · PowerShell
-Get-FileHash -LiteralPath '.\Clear-0.18.4-Windows-x64.exe' -Algorithm SHA256
+Get-FileHash -LiteralPath '.\Clear-0.19.0-Windows-x64.exe' -Algorithm SHA256
 ```
 
 Compare o resultado com o hash publicado para o mesmo arquivo. O SHA-256 verifica se os arquivos correspondem; não é uma assinatura digital do desenvolvedor.
@@ -104,6 +120,6 @@ Não publique tokens, códigos de autorização, credenciais, bancos de dados do
 
 ## ⚙️ Componentes:
 
-O Clear utiliza Electron, Python, Qt/PySide6 e Node.js. Os componentes de terceiros mantêm suas próprias licenças e avisos, incluídos na distribuição. O aplicativo também oferece a opção de consultar licenças na área **Sobre**.
+A partir da 0.19, o Clear utiliza Rust (Tauri 2 e WebView2) na janela e no sistema, JavaScript/Node.js nas funções com o Discord e Python com Qt/PySide6 no motor das operações. A 0.18.4 e anteriores usam Electron. Os componentes de terceiros mantêm suas próprias licenças e avisos, incluídos na distribuição. O aplicativo também oferece a opção de consultar licenças na área **Sobre**.
 
 Projeto independente, sem vínculo oficial com o Discord.
