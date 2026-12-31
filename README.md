@@ -6,7 +6,17 @@ Painel independente para Windows que reúne organização de conversas, limpeza 
 
 Este repositório disponibiliza as versões do aplicativo para download. Os fontes completos do projeto não são publicados aqui.
 
-## ⚡ Novo: Clear 0.19, reescrito em Rust
+## ✨ Novo: Clear 0.20
+
+- **Visual novo**, mais limpo, com o mesmo desenho em todas as telas.
+- **Prévia de cada função** antes de usar: o que ela faz, se dá para desfazer e se pede token.
+- **Para no primeiro erro 401**: se o Discord encerrar a sessão, o Clear avisa uma vez em vez de insistir.
+- **Transições estáveis**, sem piscar nem recomeçar animações quando os dados mudam.
+- **Doze temas** com cor própria e **busca rápida** com Ctrl+K.
+
+Tudo o que mudou está nas [notas da 0.20.0](https://github.com/Kevinzada/Clear/releases/tag/v0.20.0).
+
+## ⚡ Desde a 0.19: reescrito em Rust
 
 A versão **0.19** troca o Electron por uma casca nativa em **Rust (Tauri 2)**. As funções são as mesmas, e o painel ficou muito mais rápido para abrir, principalmente em PCs mais fracos.
 
@@ -21,9 +31,12 @@ A versão **0.19** troca o Electron por uma casca nativa em **Rust (Tauri 2)**. 
 
 Detalhes, testes e tudo o que mudou estão nas [notas da 0.19.0](https://github.com/Kevinzada/Clear/releases/tag/v0.19.0).
 
+> [!WARNING]
+> **Token e contas pessoais:** o Discord não permite automatizar contas pessoais. Ao usar funções com o token da conta, ele pode encerrar a sessão em segundos e, em caso de repetição, limitar ou suspender a conta. O Clear avisa, para no primeiro erro 401 e trava o Clear All, mas **não impede** que isso aconteça.
+
 ## 📸 Conheça a interface
 
-Capturas reais do painel, com a identificação pessoal ocultada. Clique nas imagens para ampliar.
+Capturas do painel com dados de exemplo. Clique nas imagens para ampliar.
 
 ### 🏠 1. Início:
 
@@ -57,7 +70,7 @@ Capturas reais do painel, com a identificação pessoal ocultada. Clique nas ima
 
 1. 📦 Abra a seção **Releases** deste repositório.
 2. Escolha a versão desejada. Versões identificadas como **Pre-release** estão em fase de testes.
-3. 📥 Em **Assets**, baixe **Clear-0.19.0-Windows-x64.exe** (versão atual). Nas versões seguintes, escolha o executável com o número correspondente.
+3. 📥 Em **Assets**, baixe **Clear-0.20.0-Windows-x64.exe** (versão atual). Nas versões seguintes, escolha o executável com o número correspondente.
 4. ▶️ Abra o arquivo baixado.
 
 Os arquivos automáticos chamados **Source code (zip)** e **Source code (tar.gz)** contêm os arquivos deste repositório, não o aplicativo. Para usar o Clear, baixe o executável anexado à Release.
@@ -107,7 +120,7 @@ Quando a Release incluir **verificar-download.txt**, você pode conferir o arqui
 
 ```powershell
 # PowerShell · verificar-download · Clear para Windows · Windows · PowerShell
-Get-FileHash -LiteralPath '.\Clear-0.19.0-Windows-x64.exe' -Algorithm SHA256
+Get-FileHash -LiteralPath '.\Clear-0.20.0-Windows-x64.exe' -Algorithm SHA256
 ```
 
 Compare o resultado com o hash publicado para o mesmo arquivo. O SHA-256 verifica se os arquivos correspondem; não é uma assinatura digital do desenvolvedor.
